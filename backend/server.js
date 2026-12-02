@@ -5,6 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const jwt = require('jsonwebtoken');
+const bcrypt = require('bcryptjs'); // เข้ารหัส/ตรวจรหัสผ่านใน Node (ไม่พึ่ง pgcrypto.dll ที่ Windows บางเครื่องบล็อก)
 const pool = require('./db'); // การเชื่อมต่อฐานข้อมูล (ค่าอยู่ในไฟล์ .env)
 
 const app = express();
@@ -127,20 +128,31 @@ const sendError = (res, err, fallback) => {
 };
 
 // ========================================
-// 🔐 ระบบจัดการ Admin (รหัสผ่านเก็บแบบเข้ารหัส bcrypt ด้วย pgcrypto)
+// 🔐 ระบบจัดการ Admin (รหัสผ่านเก็บแบบเข้ารหัส bcrypt)
 // ========================================
+
+// bcrypt ฝั่ง Node อ่านรหัสที่เคยเข้ารหัสด้วย pgcrypto ได้ ($2a$) จึงไม่ต้องตั้งรหัสใหม่
+const hashPassword = (password) => bcrypt.hash(password, 10);
+const passwordMatches = async (password, hash) => {
+    try {
+        return Boolean(hash) && await bcrypt.compare(password, hash);
+    } catch {
+        return false;
+    }
+};
 
 // API 1: สำหรับล็อกอิน (Login) + ตั้งสถานะเป็น Online
 app.post('/api/login', async (req, res) => {
     try {
         const { username, password } = req.body;
         const result = await pool.query(
-            'SELECT id, username, full_name FROM admins WHERE username = $1 AND password_hash = crypt($2, password_hash)',
-            [text(username), String(password ?? '')]
+            'SELECT id, username, full_name, password_hash FROM admins WHERE username = $1',
+            [text(username)]
         );
+        const found = result.rows[0];
 
-        if (result.rows.length > 0) {
-            const adminData = result.rows[0];
+        if (found && await passwordMatches(String(password ?? ''), found.password_hash)) {
+            const adminData = { id: found.id, username: found.username, full_name: found.full_name };
             await pool.query('UPDATE admins SET is_online = true WHERE id = $1', [adminData.id]);
             // token ใช้แนบไปกับทุกคำขอของหน้าแอดมิน (Authorization: Bearer <token>)
             res.json({ success: true, admin: adminData, token: signToken(adminData), message: 'เข้าสู่ระบบสำเร็จ' });
@@ -195,8 +207,8 @@ app.post('/api/admins', requireAdmin, async (req, res) => {
         }
 
         const result = await pool.query(
-            "INSERT INTO admins (username, password_hash, full_name) VALUES ($1, crypt($2, gen_salt('bf', 10)), $3) RETURNING id, username, full_name",
-            [username, password, fullName]
+            'INSERT INTO admins (username, password_hash, full_name) VALUES ($1, $2, $3) RETURNING id, username, full_name',
+            [username, await hashPassword(password), fullName]
         );
         res.json({ success: true, admin: result.rows[0], message: 'สร้างบัญชีแอดมินใหม่สำเร็จ' });
     } catch (err) {
@@ -238,8 +250,8 @@ app.put('/api/admins/:id', requireAdmin, async (req, res) => {
         let result;
         if (password.trim() !== '') {
             result = await pool.query(
-                "UPDATE admins SET full_name = $1, password_hash = crypt($2, gen_salt('bf', 10)) WHERE id = $3 RETURNING id, username, full_name",
-                [fullName, password, id]
+                'UPDATE admins SET full_name = $1, password_hash = $2 WHERE id = $3 RETURNING id, username, full_name',
+                [fullName, await hashPassword(password), id]
             );
         } else {
             result = await pool.query('UPDATE admins SET full_name = $1 WHERE id = $2 RETURNING id, username, full_name', [fullName, id]);

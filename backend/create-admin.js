@@ -1,6 +1,7 @@
 // เพิ่มบัญชีผู้ดูแลระบบจาก command line (ใช้สร้างแอดมินคนแรกบนเครื่องใหม่ แอดมินคนต่อไปเพิ่มจากหน้าเว็บได้)
 // วิธีใช้ (ในโฟลเดอร์ backend):  node create-admin.js <ชื่อผู้ใช้> <รหัสผ่าน> "<ชื่อ-นามสกุล>"
 // รหัสผ่านถูกเก็บแบบเข้ารหัส bcrypt ไม่เก็บตัวจริง
+const bcrypt = require('bcryptjs');
 const pool = require('./db');
 
 async function main() {
@@ -13,8 +14,8 @@ async function main() {
 
     try {
         const result = await pool.query(
-            "INSERT INTO admins (username, password_hash, full_name) VALUES ($1, crypt($2, gen_salt('bf', 10)), $3) RETURNING id, username",
-            [username.trim(), password, fullName ? fullName.trim() : null]
+            'INSERT INTO admins (username, password_hash, full_name) VALUES ($1, $2, $3) RETURNING id, username',
+            [username.trim(), await bcrypt.hash(password, 10), fullName ? fullName.trim() : null]
         );
         const admin = result.rows[0];
         console.log(`สร้างแอดมิน "${admin.username}" แล้ว (id ${admin.id}) เข้าสู่ระบบจากหน้าเว็บได้เลย`);

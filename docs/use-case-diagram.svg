@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+<rect width="1400" height="900" fill="#ffffff"/>
+<text x="700.0" y="38" font-family="Tahoma, 'Leelawadee UI', sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#0b5d3b">Use Case Diagram ระบบรายงานแจ้งเหตุอุบัติเหตุ (Safety Risk Assessment)</text>
+<rect x="250" y="70" width="900" height="800" rx="10" fill="none" stroke="#374151" stroke-width="1.8"/>
+<text x="700.0" y="98" font-family="Tahoma, 'Leelawadee UI', sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2937">ระบบ Safety Risk Assessment (มหาวิทยาลัยราชภัฏบ้านสมเด็จเจ้าพระยา)</text>
+<ellipse cx="470" cy="330" rx="175" ry="27" fill="#f0f7f3" stroke="#0b5d3b" stroke-width="1.6"/>
+<text x="470" y="335" font-family="Tahoma, 'Leelawadee UI', sans-serif" font-size="14.5" font-weight="400" text-anchor="middle" fill="#1f2937">แจ้งเหตุอุบัติเหตุ (กรอกแบบฟอร์ม)</text>
+<ellipse cx="470" cy="180" rx="160" ry="27" fill="#f0f7f3" stroke="#0b5d3b" stroke-width="1.6"/>
+<text x="470" y="185" font-family="Tahoma, 'Leelawadee UI', sans-serif" font-size="14.5" font-weight="400" text-anchor="middle" fill="#1f2937">แนบรูปภาพประกอบ (สูงสุด 5 รูป)</text>
+<ellipse cx="385" cy="540" rx="120" ry="27" fill="#f0f7f3" stroke="#0b5d3b" stroke-width="1.6"/>
+<text x="385" y="545" font-family="Tahoma, 'Leelawadee UI', sans-serif" font-size="14.5" font-weight="400" text-anchor="middle" fill="#1f2937">เลือกระดับความรุนแรง 1-4</text>
+<ellipse cx="630" cy="540" rx="115" ry="27" fill="#f0f7f3" stroke="#0b5d3b" stroke-width="1.6"/>
+<text x="630" y="545" font-family="Tahoma, 'Leelawadee UI', sans-serif" font-size="14.5" font-weight="400" text-anchor="middle" fill="#1f2937">ยืนยันข้อมูลก่อนบันทึก</text>
+<line x1="470.0" y1="207.0" x2="470.0" y2="303.0" stroke="#4b5563" stroke-width="1.4" stroke-dasharray="6 4"/>
+<line x1="470.0" y1="303.0" x2="464.8" y2="292.2" stroke="#4b5563" stroke-width="1.4"/>
+<line x1="470.0" y1="303.0" x2="475.2" y2="292.2" stroke="#4b5563" stroke-width="1.4"/>
+<text x="478.0" y="249.0" font-family="Tahoma, 'Leelawadee UI', sans-serif" font-size="12.5" font-weight="400" text-anchor="start" fill="#4b5563">«extend»</text>
+<line x1="459.1" y1="356.9" x2="395.9" y2="513.1" stroke="#4b5563" stroke-width="1.4" stroke-dasharray="6 4"/>
+<line x1="395.9" y1="513.1" x2="395.1" y2="501.1" stroke="#4b5563" stroke-width="1.4"/>
+<line x1="395.9" y1="513.1" x2="404.8" y2="505.1" stroke="#4b5563" stroke-width="1.4"/>
+<text x="435.4881035368884" y="429.02939126180524" font-family="Tahoma, 'Leelawadee UI', sans-serif" font-size="12.5" font-weight="400" text-anchor="start" fill="#4b5563">«include»</text>
+<line x1="490.4" y1="356.8" x2="609.8" y2="513.4" stroke="#4b5563" stroke-width="1.4" stroke-dasharray="6 4"/>
+<line x1="609.8" y1="513.4" x2="599.0" y2="508.0" stroke="#4b5563" stroke-width="1.4"/>
+<line x1="609.8" y1="513.4" x2="607.4" y2="501.7" stroke="#4b5563" stroke-width="1.4"/>
+<text x="558.0903809887717" y="429.11862504776286" font-family="Tahoma, 'Leelawadee UI', sans-serif" font-size="12.5" font-weight="400" text-anchor="start" fill="#4b5563">«include»</text>
+<ellipse cx="930" cy="135" rx="165" ry="27" fill="#f0f7f3" stroke="#0b5d3b" stroke-width="1.6"/>
+<text x="930" y="140" font-family="Tahoma, 'Leelawadee UI', sans-serif" font-size="14.5" font-weight="400" text-anchor="middle" fill="#1f2937">เข้าสู่ระบบ / ออกจากระบบ</text>
+<ellipse cx="930" cy="207" rx="165" ry="27" fill="#f0f7f3" stroke="#0b5d3b" stroke-width="1.6"/>
+<text x="930" y="212" font-family="Tahoma, 'Leelawadee UI', sans-serif" font-size="14.5" font-weight="400" text-anchor="middle" fill="#1f2937">ดูสรุปสถิติ (Dashboard)</text>
+<ellipse cx="930" cy="279" rx="165" ry="27" fill="#f0f7f3" stroke="#0b5d3b" stroke-width="1.6"/>
+<text x="930" y="284" font-family="Tahoma, 'Leelawadee UI', sans-serif" font-size="14.5" font-weight="400" text-anchor="middle" fill="#1f2937">ค้นหาและกรองรายการแจ้งเหตุ</text>
+<ellipse cx="930" cy="351" rx="165" ry="27" fill="#f0f7f3" stroke="#0b5d3b" stroke-width="1.6"/>
+<text x="930" y="356" font-family="Tahoma, 'Leelawadee UI', sans-serif" font-size="14.5" font-weight="400" text-anchor="middle" fill="#1f2937">ดูรายละเอียดการแจ้งเหตุ</text>
+<ellipse cx="930" cy="423" rx="165" ry="27" fill="#f0f7f3" stroke="#0b5d3b" stroke-width="1.6"/>
+<text x="930" y="428" font-family="Tahoma, 'Leelawadee UI', sans-serif" font-size="14.5" font-weight="400" text-anchor="middle" fill="#1f2937">แก้ไขข้อมูลการแจ้งเหตุ</text>
+<ellipse cx="930" cy="495" rx="165" ry="27" fill="#f0f7f3" stroke="#0b5d3b" stroke-width="1.6"/>
+<text x="930" y="500" font-family="Tahoma, 'Leelawadee UI', sans-serif" font-size="14.5" font-weight="400" text-anchor="middle" fill="#1f2937">ลบรายการแจ้งเหตุ</text>
+<ellipse cx="930" cy="567" rx="165" ry="27" fill="#f0f7f3" stroke="#0b5d3b" stroke-width="1.6"/>
+<text x="930" y="572" font-family="Tahoma, 'Leelawadee UI', sans-serif" font-size="14.5" font-weight="400" text-anchor="middle" fill="#1f2937">ส่งออกรายงาน (Excel / PDF)</text>
+<ellipse cx="930" cy="639" rx="165" ry="27" fill="#f0f7f3" stroke="#0b5d3b" stroke-width="1.6"/>
+<text x="930" y="644" font-family="Tahoma, 'Leelawadee UI', sans-serif" font-size="14.5" font-weight="400" text-anchor="middle" fill="#1f2937">แก้ไขโปรไฟล์ / เปลี่ยนรหัสผ่าน</text>
+<ellipse cx="930" cy="711" rx="165" ry="27" fill="#f0f7f3" stroke="#0b5d3b" stroke-width="1.6"/>
+<text x="930" y="716" font-family="Tahoma, 'Leelawadee UI', sans-serif" font-size="14.5" font-weight="400" text-anchor="middle" fill="#1f2937">เพิ่มผู้ดูแลระบบ</text>
+<ellipse cx="930" cy="783" rx="165" ry="27" fill="#f0f7f3" stroke="#0b5d3b" stroke-width="1.6"/>
+<text x="930" y="788" font-family="Tahoma, 'Leelawadee UI', sans-serif" font-size="14.5" font-weight="400" text-anchor="middle" fill="#1f2937">ดูรายชื่อผู้ดูแลระบบ</text>
+<circle cx="125" cy="300" r="16" fill="#fff" stroke="#374151" stroke-width="2"/>
+<line x1="125" y1="316" x2="125" y2="362" stroke="#374151" stroke-width="2"/>
+<line x1="97" y1="332" x2="153" y2="332" stroke="#374151" stroke-width="2"/>
+<line x1="125" y1="362" x2="103" y2="396" stroke="#374151" stroke-width="2"/>
+<line x1="125" y1="362" x2="147" y2="396" stroke="#374151" stroke-width="2"/>
+<text x="125" y="422" font-family="Tahoma, 'Leelawadee UI', sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2937">ผู้แจ้งเหตุ</text>
+<text x="125" y="442" font-family="Tahoma, 'Leelawadee UI', sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#1f2937">(นักศึกษา / บุคลากร)</text>
+<circle cx="1290" cy="400" r="16" fill="#fff" stroke="#374151" stroke-width="2"/>
+<line x1="1290" y1="416" x2="1290" y2="462" stroke="#374151" stroke-width="2"/>
+<line x1="1262" y1="432" x2="1318" y2="432" stroke="#374151" stroke-width="2"/>
+<line x1="1290" y1="462" x2="1268" y2="496" stroke="#374151" stroke-width="2"/>
+<line x1="1290" y1="462" x2="1312" y2="496" stroke="#374151" stroke-width="2"/>
+<text x="1290" y="522" font-family="Tahoma, 'Leelawadee UI', sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#1f2937">ผู้ดูแลระบบ</text>
+<text x="1290" y="542" font-family="Tahoma, 'Leelawadee UI', sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#1f2937">(Admin)</text>
+<line x1="155" y1="340" x2="298.6" y2="335.4" stroke="#374151" stroke-width="1.4"/>
+<line x1="1260" y1="440" x2="1095" y2="135" stroke="#374151" stroke-width="1.4"/>
+<line x1="1260" y1="440" x2="1095" y2="207" stroke="#374151" stroke-width="1.4"/>
+<line x1="1260" y1="440" x2="1095" y2="279" stroke="#374151" stroke-width="1.4"/>
+<line x1="1260" y1="440" x2="1095" y2="351" stroke="#374151" stroke-width="1.4"/>
+<line x1="1260" y1="440" x2="1095" y2="423" stroke="#374151" stroke-width="1.4"/>
+<line x1="1260" y1="440" x2="1095" y2="495" stroke="#374151" stroke-width="1.4"/>
+<line x1="1260" y1="440" x2="1095" y2="567" stroke="#374151" stroke-width="1.4"/>
+<line x1="1260" y1="440" x2="1095" y2="639" stroke="#374151" stroke-width="1.4"/>
+<line x1="1260" y1="440" x2="1095" y2="711" stroke="#374151" stroke-width="1.4"/>
+<line x1="1260" y1="440" x2="1095" y2="783" stroke="#374151" stroke-width="1.4"/>
+<path d="M268,740 h390 l14,14 v92 h-404 z" fill="#fffbea" stroke="#b59f3b" stroke-width="1.2"/>
+<text x="282" y="766" font-family="Tahoma, 'Leelawadee UI', sans-serif" font-size="13.5" font-weight="700" text-anchor="start" fill="#1f2937">หมายเหตุ</text>
+<text x="282" y="790" font-family="Tahoma, 'Leelawadee UI', sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#4b5563">ผู้แจ้งเหตุใช้งานได้โดยไม่ต้องสมัครสมาชิก</text>
+<text x="282" y="812" font-family="Tahoma, 'Leelawadee UI', sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#4b5563">ทุก use case ของผู้ดูแลระบบต้องเข้าสู่ระบบก่อน</text>
+<text x="282" y="834" font-family="Tahoma, 'Leelawadee UI', sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#4b5563">(«include» เข้าสู่ระบบ)</text>
+</svg>
