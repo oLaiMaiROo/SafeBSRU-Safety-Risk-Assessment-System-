@@ -12,7 +12,7 @@ const DemoBanner = () => (
     background: 'rgba(30, 27, 75, 0.92)', color: '#fff', fontSize: '13px', lineHeight: 1.4, textAlign: 'center',
     boxShadow: '0 6px 20px rgba(0,0,0,0.25)', pointerEvents: 'none',
   }}>
-    ต้นแบบงานวิจัย (Prototype) · ข้อมูลทั้งหมดเป็นข้อมูลตัวอย่าง · แอดมินเดโม: <b>demo</b> / <b>demo</b>
+    ต้นแบบงานวิจัย (Prototype) · ข้อมูลทั้งหมดเป็นข้อมูลตัวอย่าง · เข้าสู่ระบบแอดมิน: <b>กรอกอะไรก็ได้</b>
   </div>
 );
 import { AnimatePresence, motion } from 'framer-motion';

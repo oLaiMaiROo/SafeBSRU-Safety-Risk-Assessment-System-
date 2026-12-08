@@ -185,9 +185,14 @@ const handle = async (method, path, init) => {
   if (method === 'GET' && path === '/api/severity-levels') return json(200, SEVERITY_LEVELS);
 
   if (method === 'POST' && path === '/api/login') {
-    const { username, password } = parse();
-    const admin = db.admins.find((a) => a.username === String(username || '').trim() && a.password === String(password || ''));
-    if (!admin) return json(401, { success: false, message: 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง (เดโมใช้ demo / demo)' });
+    // เดโม: กรอกชื่อผู้ใช้และรหัสผ่านอะไรก็เข้าได้ ชื่อใหม่จะถูกสร้างเป็นแอดมินตัวอย่างให้
+    const name = String(parse().username || '').trim();
+    if (!name) return json(401, { success: false, message: 'กรุณากรอกชื่อผู้ใช้ (เดโมกรอกอะไรก็ได้)' });
+    let admin = db.admins.find((a) => a.username === name);
+    if (!admin) {
+      admin = { id: db.nextAdminId++, username: name, password: '', full_name: name, is_online: false, created_at: new Date().toISOString() };
+      db.admins.push(admin);
+    }
     admin.is_online = true; save();
     return json(200, { success: true, admin: publicAdmin(admin), token: `demo-${admin.id}`, message: 'เข้าสู่ระบบสำเร็จ' });
   }
