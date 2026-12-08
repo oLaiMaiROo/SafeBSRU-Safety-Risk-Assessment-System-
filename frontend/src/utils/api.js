@@ -1,6 +1,12 @@
 export const API_URL = 'http://localhost:5000';
 
-export const imageUrl = (fileName) => `${API_URL}/uploads/${encodeURIComponent(fileName)}`;
+// โหมดเดโม (build ด้วย npm run build:demo) ใช้ข้อมูลตัวอย่างในเบราว์เซอร์แทน backend
+export const DEMO = import.meta.env.VITE_DEMO === '1';
+
+// ในโหมดเดโม รูปที่อัปโหลดเก็บเป็น data: URL อยู่แล้ว
+export const imageUrl = (fileName) => (
+  String(fileName).startsWith('data:') ? fileName : `${API_URL}/uploads/${encodeURIComponent(fileName)}`
+);
 
 // อ่านข้อความ error ที่ backend ส่งมา (ถ้ามี) เพื่อแสดงให้ผู้ใช้เห็นว่าผิดตรงไหน
 export const readApiError = async (response, fallback) => {
@@ -36,7 +42,8 @@ export const authFetch = async (path, options = {}) => {
   const response = await fetch(`${API_URL}${path}`, { ...options, headers });
   if (response.status === 401) {
     clearAdminSession();
-    window.location.assign('/');
+    if (DEMO) window.location.reload();
+    else window.location.assign('/');
     return new Promise(() => {}); // หยุดโค้ดที่เรียกไว้ตรงนี้ ไม่ให้ขึ้น error ระหว่างกำลังเปลี่ยนหน้า
   }
   return response;

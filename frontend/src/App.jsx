@@ -1,5 +1,20 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter, MemoryRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { DEMO } from './utils/api';
+
+// เดโมเปิดในกรอบของหน้าอื่น จึงเก็บเส้นทางไว้ในหน่วยความจำแทน URL
+const Router = DEMO ? MemoryRouter : BrowserRouter;
+
+const DemoBanner = () => (
+  <div role="note" style={{
+    position: 'fixed', left: '50%', bottom: 'max(12px, env(safe-area-inset-bottom, 0px))', transform: 'translateX(-50%)',
+    zIndex: 9999, maxWidth: 'calc(100vw - 24px)', padding: '8px 16px', borderRadius: '999px',
+    background: 'rgba(30, 27, 75, 0.92)', color: '#fff', fontSize: '13px', lineHeight: 1.4, textAlign: 'center',
+    boxShadow: '0 6px 20px rgba(0,0,0,0.25)', pointerEvents: 'none',
+  }}>
+    ต้นแบบงานวิจัย (Prototype) · ข้อมูลทั้งหมดเป็นข้อมูลตัวอย่าง · แอดมินเดโม: <b>demo</b> / <b>demo</b>
+  </div>
+);
 import { AnimatePresence, motion } from 'framer-motion';
 
 // 📚 นำเข้าหน้าเว็บทั้งหมด
@@ -51,6 +66,7 @@ function App() {
       <AFKOverlay />
       <Toaster position="top-right" reverseOrder={false} />
       <AnimatedRoutes />
+      {DEMO && <DemoBanner />}
     </Router>
   );
 }
